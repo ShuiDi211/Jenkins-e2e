@@ -8,11 +8,19 @@ pipeline {
                 checkout scm
             }
         }
-
+		stage('Check Python Environment') {
+			steps {
+				bat '''
+					where python
+					python --version
+					python -m pip list
+				'''
+			}
+		}
         stage('Run Tests') {
             steps {
                 bat '''
-                    python -m robot --outputdir results tests
+                    python -m robot --nostatusrc --outputdir results tests
                 '''
             }
         }
